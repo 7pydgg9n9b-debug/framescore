@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14181c">
-<title>FrameScore 10.6</title>
+<title>FrameScore</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231d252c'/%3E%3Cpath d='M15 12h34v40H15z' fill='%2300c46a'/%3E%3Cpath d='M24 21h17v6H30v5h10v6H30v8h-6z' fill='%2314181c'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#14181c;--panel:#20272d;--text:#e8edf0;--muted:#9aa7b0;--line:#39444c;--green:#00c46a;--gold:#e6c36a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#1d252c;border-bottom:1px solid #303b43}.nav,.page{max-width:960px;margin:auto;padding:14px 18px}.nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--green)}.tag{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+header{background:#1d252c;border-bottom:1px solid #303b43}.nav,.page{max-width:960px;margin:auto;padding:14px 18px}.nav{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:34px;height:34px;flex:0 0 34px;display:block}.logo{font-size:24px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--green)}.tag{font-size:10px;letter-spacing:.14em;color:var(--muted)}
 button{cursor:pointer;border:1px solid #46535c;border-radius:5px;background:#29323a;color:#e8edf0;padding:9px 13px;font-weight:700;font-size:12px}button:hover{border-color:var(--green)}
 .page{padding-top:27px;padding-bottom:45px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px;gap:12px}.intro h1{font-size:25px;margin:0}.intro p,.hint,.desc,.small{color:var(--muted);font-size:12px;margin:4px 0}.pill{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted)}
 .movie,.rubric,.breakdown{background:var(--panel);border:1px solid #303b43;border-radius:6px;padding:15px;margin-bottom:12px}.label{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted);display:block;margin-bottom:8px}
@@ -27,7 +28,7 @@ body.light{--bg:#edf0f2;--panel:#fff;--text:#202a30;--muted:#63717a;background:v
 </style>
 </head>
 <body>
-<header><div class="nav"><div><div class="logo">Frame<span>Score</span></div><div class="tag">A PERSONAL FILM RATING TOOL</div></div><button id="theme">Light mode</button></div></header>
+<header><div class="nav"><div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="FrameScore logo"><rect width="64" height="64" rx="13" fill="#00c46a"/><path d="M15 12h34v40H15z" fill="#14181c"/><path d="M24 21h17v6H30v5h10v6H30v8h-6z" fill="#00c46a"/></svg><div><div class="logo">Frame<span>Score</span></div><div class="tag">A PERSONAL FILM RATING TOOL</div></div></div><button id="theme">Light mode</button></div></header>
 <main class="page">
 <div class="intro"><div><h1>Rate a film</h1><p>Five criteria. One considered rating. Your Letterboxd conversion.</p></div><span class="pill">PERSONAL RATING RUBRIC</span></div>
 <section class="movie">
@@ -50,7 +51,7 @@ body.light{--bg:#edf0f2;--panel:#fff;--text:#202a30;--muted:#63717a;background:v
 <div class="section"><div><h2>Score breakdown</h2><p class="small">Five equally weighted categories · each scored out of 5.</p></div></div>
 <section class="breakdown"><div id="bars"></div><div class="insights"><div class="insight"><span>HIGHEST-SCORING CATEGORY</span><strong id="high">—</strong></div><div class="insight"><span>LOWEST-SCORING CATEGORY</span><strong id="low">—</strong></div></div><p class="small" id="rounding">All categories are equally weighted. Exact quarter-star ties round upward.</p></section>
 <div class="actions"><button class="primary" id="copy">Copy rating breakdown</button><button id="reset">Reset all scores</button><button class="letter" id="rateLetterboxd">Rate this film on Letterboxd ↗</button></div>
-<p class="foot">FrameScore 10.6 · Personal film rating calculator · Film metadata and artwork via Wikipedia</p>
+<p class="foot">FrameScore · Personal film rating calculator · Film metadata and artwork via Wikipedia</p>
 </main>
 <script>
 const items=[['film','Filmmaking Quality'],['story','Storytelling & Narrative'],['originality','Originality & Creativity'],['impact','Emotional & Intellectual Impact'],['cinema','Cinematic Presentation']];
@@ -65,116 +66,10 @@ function makePosterFallback(){const d=document.createElement('div');d.className=
 function renderResults(pages){
  const box=$('suggestions');
  if(!pages.length){box.innerHTML='<div class="suggestion"><div class="suggest-copy"><b>No matching film found</b><small>Try another title.</small></div></div>';box.style.display='block';return}
- box.innerHTML=pages.map((p,i)=>`<div class="suggestion" role="option" tabindex="0" data-index="${i}">${p.thumbnail?`<img class="suggest-poster" src="${esc(p.thumbnail)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<div class="poster-placeholder">NO<br>POSTER</div>'}<div class="suggest-copy"><b>${esc(p.displayTitle)}</b><small>${esc(p.year?String(p.year):'Release year not listed')}${p.description?' · '+esc(p.description):''}</small></div></div>`).join('');
+ box.innerHTML=pages.map((p,i)=>`<div class="suggestion" role="option" tabindex="0" data-index="${i}">${p.thumbnail?`<img class="suggest-poster" src="${esc(p.thumbnail)}" alt="${esc(p.displayTitle)} poster" loading="lazy" onerror="this.replaceWith(makePosterFallback())">`:'<div class="poster-placeholder">POSTER<br>LOADING</div>'}<div class="suggest-copy"><b>${esc(p.displayTitle)}</b><small>${esc(p.year?String(p.year):'Release year not listed')}${p.description?' · '+esc(p.description):''}</small></div></div>`).join('');
  box.style.display='block';
  box.querySelectorAll('.suggestion[data-index]').forEach(el=>{const pick=()=>selectFilm(pages[Number(el.dataset.index)]);el.addEventListener('click',pick);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
-}
-function extractYear(s){const m=String(s||'').match(/\b((?:18|19|20)\d{2})\b/);return m?m[1]:''}
-async function searchMovies(term,id){
- const q=term.trim();if(q.length<2){$('suggestions').style.display='none';setStatus('');return}
- setStatus('Searching Wikipedia…');$('suggestions').innerHTML='<div class="suggestion"><div class="suggest-copy"><b>Searching…</b></div></div>';$('suggestions').style.display='block';
- try{
-  const url='https://en.wikipedia.org/w/rest.php/v1/search/page?q='+encodeURIComponent(q)+'&limit=10';
-  const data=await getJSON(url);
-  if(id!==requestNo)return;
-  const pages=(data.pages||[]).map(p=>{
-   const title=cleanTitle(p.title);
-   const description=(p.description||'').replace(/<[^>]*>/g,'').trim();
-   const excerpt=(p.excerpt||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-   return {title:p.title,displayTitle:title,description,excerpt,thumbnail:p.thumbnail?.url?(p.thumbnail.url.startsWith('//')?'https:':'')+p.thumbnail.url:'',year:extractYear(description)||extractYear(excerpt),key:p.key};
-  });
-  // Prefer likely film pages, but keep other exact title matches as fallback.
-  const likely=pages.filter(p=>/\b(film|movie|motion picture)\b/i.test(p.description));
-  renderResults(likely.slice(0,8));setStatus('');
- }catch(e){
-  if(id!==requestNo)return;
-  $('suggestions').style.display='none';setStatus('Wikipedia search is temporarily unavailable. Check your connection and try again.');
- }
-}
-$('movieSearch').addEventListener('input',()=>{
- clearTimeout(timer);requestNo++;chosenFilm=null;$('selectedFilm').style.display='none';setStatus('');
- const q=$('movieSearch').value;
- if(q.trim().length<2){$('suggestions').style.display='none';return}
- const id=requestNo;timer=setTimeout(()=>searchMovies(q,id),350);
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('suggestions').style.display='none'});
-async function wikidataReleaseYear(qid){
- if(!qid)return '';
- try{
-  const url='https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(qid)+'&props=claims&format=json&origin=*';
-  const data=await getJSON(url,6000);
-  const claims=data.entities?.[qid]?.claims||{};
-  const dates=claims.P577||[];
-  for(const claim of dates){
-   const time=claim.mainsnak?.datavalue?.value?.time||'';
-   const match=time.match(/[+-](\\d{4})-/);
-   if(match)return match[1];
-  }
- }catch(e){}
- return '';
-}
-async function selectFilm(p){
- chosenFilm=p;$('movieSearch').value=p.displayTitle;$('suggestions').style.display='none';setStatus('');
- $('selectedTitle').textContent=p.displayTitle;
- $('selectedYear').textContent=p.year?'Release year: '+p.year:'Release year not available from Wikipedia';
- $('selectedDescription').textContent=p.description||p.excerpt||'';
- $('selectedFilm').style.display='flex';
- const img=$('selectedPoster');
- img.src=p.thumbnail||'';img.style.display=p.thumbnail?'block':'none';
- if(!p.thumbnail){
-  const ph=document.createElement('div');ph.className='selected-placeholder';ph.textContent='Poster unavailable';img.replaceWith(ph);ph.id='selectedPoster';
- }
- // Resolve canonical Wikipedia summary for the selected article. The article title
- // (not a disambiguation suffix) is used for display; the summary supplies its lead image.
- try{
-  const summary=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(p.key||p.title),7000);
-  if(chosenFilm!==p)return;
-  const poster=summary.thumbnail?.source||summary.originalimage?.source||p.thumbnail;
-  const current=$('selectedPoster');
-  if(poster){
-   if(current.tagName==='IMG'){current.src=poster;current.style.display='block'}
-   else{const replacement=document.createElement('img');replacement.id='selectedPoster';replacement.className='selected-poster';replacement.alt='Selected movie poster';replacement.src=poster;current.replaceWith(replacement)}
-  }
-  const summaryText=(summary.extract||'').trim();
-  if(summaryText)$('selectedDescription').textContent=summaryText;
-  let year=p.year||extractYear(summary.description)||extractYear(summaryText);
-  if(summary.wikibase_item){
-   const wikidataYear=await wikidataReleaseYear(summary.wikibase_item);
-   if(chosenFilm!==p)return;
-   if(wikidataYear)year=wikidataYear;
-  }
-  $('selectedYear').textContent=year?'Release year: '+year:'Release year not available from Wikipedia';
- }catch(e){/* Search result still remains selected, including its thumbnail and available year. */}
-}
-function stars(n){const safe=Math.max(0,Math.min(5,n)),full=Math.floor(safe),half=(safe-full)>=0.5?1:0,empty=5-full-half;return '★'.repeat(full)+(half?'½':'')+'☆'.repeat(empty)}
-function update(){
- const a=items.map(([id,name])=>({id,name,value:+$(id).value}));
- a.forEach(x=>$('v-'+x.id).textContent=x.value.toFixed(1));
- const total=a.reduce((s,x)=>s+x.value,0),mean=total/5,final=roundHalfStar(mean);
- $('mean').textContent=mean.toFixed(2);$('total').textContent=total.toFixed(1);$('final').textContent=final.toFixed(1);$('stars').textContent=stars(final);
- $('bars').innerHTML=a.map(x=>'<div class="barrow"><span class="category-name">'+x.name+'</span><div class="track" role="img" aria-label="'+x.name+': '+x.value.toFixed(1)+' out of 5"><div class="fill" style="width:'+x.value*20+'%"></div></div><b class="bar-score">'+x.value.toFixed(1)+'<span> / 5</span></b></div>').join('');
- const hi=Math.max(...a.map(x=>x.value)),lo=Math.min(...a.map(x=>x.value));
- $('high').textContent=a.filter(x=>x.value===hi).map(x=>x.name).join(', ');$('low').textContent=a.filter(x=>x.value===lo).map(x=>x.name).join(', ');
- $('rounding').textContent='Raw mean '+mean.toFixed(2)+' → Letterboxd rating '+final.toFixed(1)+'. Exact quarter-star ties round upward.';
-}
-items.forEach(([id])=>$(id).addEventListener('input',update));
-function reset(){items.forEach(([id])=>$(id).value=0);update()}
-$('reset').onclick=reset;$('resetTop').onclick=reset;
-$('copy').onclick=async()=>{
- const total=items.reduce((s,[id])=>s+ +$(id).value,0),mean=total/5,final=roundHalfStar(mean),name=chosenFilm?.displayTitle||$('movieSearch').value.trim()||'Untitled film';
- const txt='FRAMESCORE RATING — '+name+'\n'+items.map(([id,n])=>n+': '+(+$(id).value).toFixed(1)+'/5').join('\n')+'\n\nMean: '+mean.toFixed(2)+'/5\nLetterboxd rating: '+final.toFixed(1)+'/5';
- try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
- $('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy rating breakdown',1500);
-};
-$('rateLetterboxd').onclick=()=>{
- const title=chosenFilm?.displayTitle||$('movieSearch').value.trim();
- if(!title){setStatus('Search for and select a movie first.');$('movieSearch').focus();return}
- const year=chosenFilm?.year||'';
- const query=(title+(year?' '+year:'')).trim();
- const url='https://letterboxd.com/search/films/'+encodeURIComponent(query)+'/';
- window.location.assign(url);
-};
-$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'Dark mode':'Light mode'};
-update();
-</script>
-</body></html>
+ // Search results do not always include thumbnails. Ask each matching Wikipedia
+ // article summary for its lead image and fill the poster slot when available.
+ pages.slice(0,8).forEach(async(p,i)=>{
+  if(p.thumbnail)re
